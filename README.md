@@ -1,59 +1,56 @@
-# FrontProyecto
+# Editor de procesos · Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Aplicación web (SPA) para **diseñar y administrar procesos de negocio** de forma visual: lienzo de edición con actividades, arcos y gateways, gestión de usuarios y roles por empresa, historial de cambios y mensajería.
 
-## Development server
+> Proyecto académico en equipo — Pontificia Universidad Javeriana, 2026.
+> Backend: [editor-procesos-backend](https://github.com/JuanS-Urbano/editor-procesos-backend)
 
-To start a local development server, run:
+## Funcionalidades
 
-```bash
-ng serve
+- **Editor visual de diagramas** construido desde cero con Angular CDK: lienzo, barra de herramientas y paneles de propiedades para actividades, arcos y gateways.
+- Autenticación con JWT, guards de rutas y registro de empresas.
+- Gestión de procesos, lanes, roles y usuarios por empresa.
+- Historial de cambios, mensajería entre procesos y dashboard.
+
+## Tecnologías
+
+| Área | Herramientas |
+|---|---|
+| Frontend | Angular 21 (componentes standalone, rutas con carga diferida) · TypeScript · RxJS · Angular CDK · Angular SSR |
+| Pruebas | Vitest (unitarias) · Selenium WebDriver (end-to-end, rama `DEV2`) |
+| Despliegue | Docker + Nginx · Kubernetes (MicroK8s) · GitHub Actions · GHCR |
+
+## Estructura
+
+```
+src/app/
+├── core/        → servicios base, interceptores y guards de autenticación
+├── services/    → clientes HTTP de la API (procesos, lanes, gateways, actividades…)
+├── shared/      → componentes reutilizables
+└── features/    → auth · dashboard · editor · procesos · lanes · roles · usuarios · historial · mensajeria · layout
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Cómo ejecutarlo
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requisitos: Node.js 20+ y el [backend](https://github.com/JuanS-Urbano/editor-procesos-backend) corriendo en `http://localhost:8080`.
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # http://localhost:4200 (las llamadas a /api pasan por proxy.conf.json)
+npm test         # pruebas unitarias con Vitest
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Con Docker:
 
 ```bash
-ng generate --help
+docker build -t editor-procesos-frontend .
+docker run -p 80:80 editor-procesos-frontend
 ```
 
-## Building
+## Mi aporte
 
-To build the project run:
+Desarrollé la mayor parte de las funcionalidades del frontend: el **editor de diagramas** (lienzo y paneles de propiedades), los módulos de **procesos, roles, lanes, usuarios, historial y mensajería**, los **componentes compartidos**, los **guards** de autenticación, el **pipeline de despliegue** y las **pruebas end-to-end con Selenium**.
 
-```bash
-ng build
-```
+## Equipo
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Juan Sebastian Urbano · Pardo250 · Yosefh · Julio César Useche Llanos
