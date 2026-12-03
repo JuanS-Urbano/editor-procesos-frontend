@@ -53,4 +53,4 @@ Desarrollé la mayor parte de las funcionalidades del frontend: el **editor de d
 
 ## Equipo
 
-Juan Sebastián Urbano · Pardo250 · Yosefh · Julio César Useche Llanos
+Juan Sebastian Urbano · Pardo250 · Yosefh · Julio César Useche Llanos
